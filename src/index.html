@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ÉLAN Studio | Luxury Fashion</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-lg-5">
+
+            <a class="navbar-brand" href="index.html">
+                ÉLAN<span>.</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#collections">Collections</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About Us</a>
+                    </li>
+
+                </ul>
+
+                <a href="#collections" class="nav-shop">
+                    Explore Collection ↗
+                </a>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-text">
+
+                <p class="eyebrow">
+                    THE ART OF ELEGANCE — 2026
+                </p>
+
+                <h1>
+                    Beyond<br>
+                    <em>Ordinary.</em>
+                </h1>
+
+                <p class="hero-description">
+                    Discover timeless silhouettes and
+                    contemporary expressions of luxury.
+                </p>
+
+                <a href="#collections" class="hero-btn">
+                    Discover Collection
+                    <span>↗</span>
+                </a>
+
+            </div>
+
+
+            <!-- ROTATING MODEL -->
+            <div class="model-container" id="modelViewer">
+
+                <img
+                    src="img/model/frame_01.png"
+                    id="modelImage"
+                    alt="ÉLAN Studio fashion model"
+                    draggable="false"
+                >
+
+                <div class="model-caption">
+                    SPRING / SUMMER 2026
+                </div>
+
+            </div>
+
+            <div class="hero-side-text">
+                ELEGANCE IN EVERY DETAIL
+            </div>
+
+        </div>
+
+    </section>
+
+   
+<!-- COLLECTION SECTION -->
+<section class="collection-section" id="collections">
+
+    <!-- SECTION INTRO -->
+    <div class="collection-heading">
+        <p class="eyebrow">ÉLAN STUDIO — 2026</p>
+        <h2>Discover the <em>Collection.</em></h2>
+        <p>Explore every detail, one movement at a time.</p>
+    </div>
+
+
+    <!-- PRODUCT 1 -->
+    <div class="rack-product">
+
+        <div class="rack-image-area">
+
+            <div class="rack-image-viewer product-viewer"
+                 id="productViewer1">
+
+                <img
+                    src="img/product/product%201/hang_01.png"
+                    id="productImage1"
+                    alt="Product 1 — ÉLAN Studio"
+                    draggable="false"
+                >
+
+            </div>
+
+            <p class="image-instruction">
+                <span>↔</span> MOVE TO EXPLORE
+            </p>
+
+        </div>
+
+        <div class="rack-product-details">
+
+            <span class="product-number">01 — THE COLLECTION</span>
+
+            <h3>Amber Elegance</h3>
+
+            <p>
+                A statement of effortless elegance,
+                designed to bring a distinctive touch
+                to your wardrobe.
+            </p>
+
+            <strong>₹2,499</strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- PRODUCT 2 -->
+    <div class="rack-product">
+
+        <div class="rack-image-area">
+
+            <div class="rack-image-viewer product-viewer"
+                 id="productViewer2">
+
+                <img
+                    src="img/product/product2/hang_2.png"
+                    id="productImage2"
+                    alt="Product 2 — ÉLAN Studio"
+                    draggable="false"
+                >
+
+            </div>
+
+            <p class="image-instruction">
+                <span>↔</span> MOVE TO EXPLORE
+            </p>
+
+        </div>
+
+        <div class="rack-product-details">
+
+            <span class="product-number">02 — THE COLLECTION</span>
+
+            <h3>Modern Muse</h3>
+
+            <p>
+                Contemporary design meets timeless
+                sophistication in a piece made
+                for everyday expression.
+            </p>
+
+            <strong>₹2,899</strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT US / BRAND STORY -->
+<section class="brand-story" id="about">
+
+    <div class="story-sticky">
+
+        <!-- FULL SCREEN BACKGROUND -->
+        <div class="story-background">
+            <img
+                src="img/footer/fit_1.png"
+                id="storyFrame"
+                alt="ÉLAN Studio brand story"
+                draggable="false"
+            >
+        </div>
+
+        <!-- IMAGE OVERLAY -->
+        <div class="story-overlay"></div>
+
+        <!-- BRAND STORY TEXT -->
+        <div class="story-content">
+
+            <p class="story-eyebrow">THE ESSENCE OF ÉLAN</p>
+
+            <div class="story-copy active" data-story="0">
+                <span>01 / OUR BEGINNING</span>
+                <h2>Every story begins with a vision.</h2>
+                <p>
+                    ÉLAN was born from a love for fashion,
+                    individuality and timeless expression.
+                    Every design begins with an idea worth sharing.
+                </p>
+            </div>
+
+            <div class="story-copy" data-story="1">
+                <span>02 / OUR INSPIRATION</span>
+                <h2>Inspired by individuality.</h2>
+                <p>
+                    We believe personal style is a beautiful
+                    way to express who you are. Our inspiration
+                    comes from the uniqueness of every individual.
+                </p>
+            </div>
+
+            <div class="story-copy" data-story="2">
+                <span>03 / OUR DESIGN</span>
+                <h2>Designed to make a statement.</h2>
+                <p>
+                    We bring ideas to life through thoughtful
+                    silhouettes, expressive details and
+                    contemporary design.
+                </p>
+            </div>
+
+            <div class="story-copy" data-story="3">
+                <span>04 / THE DETAILS</span>
+                <h2>Beauty lives in the details.</h2>
+                <p>
+                    We believe the smallest details can make
+                    the biggest difference. Every element
+                    contributes to the complete look.
+                </p>
+            </div>
+
+            <div class="story-copy" data-story="4">
+                <span>05 / OUR CRAFT</span>
+                <h2>Created with care.</h2>
+                <p>
+                    We value thoughtful choices, beautiful
+                    finishes and the effort behind creating
+                    something special.
+                </p>
+            </div>
+
+            <div class="story-copy" data-story="5">
+                <span>06 / OUR PHILOSOPHY</span>
+                <h2>Elegance beyond the ordinary.</h2>
+                <p>
+                    Fashion should feel personal, confident
+                    and effortless. That belief shapes
+                    everything we create.
+                </p>
+            </div>
+
+            <div class="story-copy" data-story="6">
+                <span>07 / OUR VISION</span>
+                <h2>More than fashion. A feeling.</h2>
+                <p>
+                    Our vision is to celebrate individuality
+                    through designs that inspire confidence
+                    and leave a lasting impression.
+                </p>
+            </div>
+
+            <!-- ABOUT US ON FINAL FRAME -->
+            <div class="story-about" id="storyAbout">
+
+                <h3>About ÉLAN Studio</h3>
+
+                <p>
+                    ÉLAN Studio is a celebration of creativity,
+                    individuality and timeless elegance.
+                    We believe every outfit tells a story,
+                    and every individual deserves to express
+                    their own style.
+                </p>
+
+                <a href="#collections" class="hero-btn">
+                Explore Collections <span>↗</span>
+                </a>
+            </div>
+
+        </div>
+
+        <!-- SCROLL PROGRESS -->
+        <div class="story-progress">
+
+            <span id="storyCounter">01 / 07</span>
+
+            <div class="story-progress-track">
+                <div id="storyProgressBar"></div>
+            </div>
+
+            <span>SCROLL TO EXPLORE</span>
+
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="story-footer">
+
+            <a href="index.html" class="footer-brand">
+                ÉLAN<span>.</span>
+            </a>
+
+            <div class="footer-links">
+                <a href="index.html">HOME</a>
+                <a href="#collections">COLLECTIONS</a>
+                <a href="#about">ABOUT US</a>
+            </div>
+
+            <span class="footer-copyright">
+                © 2026 ÉLAN STUDIO
+            </span>
+
+        </footer>
+
+    </div>
+
+</section>
+
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
