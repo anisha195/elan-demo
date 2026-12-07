@@ -19,7 +19,7 @@
 </head>
 
 <body>
-    
+
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg sticky-top">
         <div class="container-fluid px-lg-5">
@@ -48,7 +48,19 @@
                     </li>
 
                     <li class="nav-item">
+                        <a class="nav-link" href="#branches">Branches</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+
+                    <li class="nav-item">
                         <a class="nav-link" href="#about">About Us</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#enquiry">Enquiry</a>
                     </li>
 
                 </ul>
@@ -60,7 +72,6 @@
             </div>
         </div>
     </nav>
-
 
     <!-- HERO SECTION -->
     <section class="hero">
@@ -79,9 +90,16 @@
                 </h1>
 
                 <p class="hero-description">
-                    Discover timeless silhouettes and
-                    contemporary expressions of luxury.
+                    Discover thoughtfully crafted silhouettes,
+                    expressive details and contemporary occasionwear
+                    made for every version of you.
                 </p>
+
+                <div class="hero-context" aria-label="ÉLAN Studio highlights">
+                    <span>Modern occasionwear</span>
+                    <span>Personal styling</span>
+                    <span>Made with intention</span>
+                </div>
 
                 <a href="#collections" class="hero-btn">
                     Discover Collection
@@ -115,101 +133,259 @@
 
     </section>
 
-   
-<!-- COLLECTION SECTION -->
-<section class="collection-section" id="collections">
+    <!-- COLLECTION -->
+    <section class="collection-section" id="collections">
+        <div class="collection-banner">
+            <div class="collection-banner-content">
+                <p class="eyebrow">ÉLAN STUDIO — SPRING / SUMMER 2026</p>
+                <h2>Our <em>Collection</em></h2>
+                <nav class="collection-breadcrumb" aria-label="Breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span aria-hidden="true">›</span>
+                    <span aria-current="page">Collection</span>
+                </nav>
+            </div>
+            <span class="collection-banner-note" aria-hidden="true">DRESSED IN YOUR OWN WAY</span>
+        </div>
 
-    <!-- SECTION INTRO -->
-    <div class="collection-heading">
-        <p class="eyebrow">ÉLAN STUDIO — 2026</p>
-        <h2>Discover the <em>Collection.</em></h2>
-        <p>Explore every detail, one movement at a time.</p>
-    </div>
-
-
-    <!-- PRODUCT 1 -->
-    <div class="rack-product">
-
-        <div class="rack-image-area">
-
-            <div class="rack-image-viewer product-viewer"
-                 id="productViewer1">
-
-                <img
-                    src="img/product/product%201/hang_01.png"
-                    id="productImage1"
-                    alt="Product 1 — ÉLAN Studio"
-                    draggable="false"
-                >
-
+        <div class="collection-catalog">
+            <div class="collection-heading">
+                <div>
+                    <p class="eyebrow">CONSIDERED BY ÉLAN</p>
+                    <h2>Find your <em>favourite.</em></h2>
+                </div>
+                <p>Thoughtful silhouettes for every side of you. Explore the edit, save a look, or ask our team for details.</p>
             </div>
 
-            <p class="image-instruction">
-                <span>↔</span> MOVE TO EXPLORE
-            </p>
+            <div class="collection-layout">
+                <aside class="collection-filters" aria-label="Collection filters">
+                    <div class="filter-heading">
+                        <h3>Refine your edit</h3>
+                        <button class="filter-reset" id="resetCollectionFilters" type="button">Clear all</button>
+                    </div>
 
+                    <label class="collection-search-label" for="collectionSearch">Search the collection</label>
+                    <div class="collection-search">
+                        <span aria-hidden="true">⌕</span>
+                        <input id="collectionSearch" type="search" placeholder="Search pieces..." autocomplete="off">
+                    </div>
+
+                    <fieldset class="style-filter">
+                        <legend>Shop by style</legend>
+                        <label><input type="checkbox" value="dress"> Dresses <span>04</span></label>
+                        <label><input type="checkbox" value="tailoring"> Tailoring <span>02</span></label>
+                        <label><input type="checkbox" value="separates"> Separates <span>03</span></label>
+                        <label><input type="checkbox" value="jumpsuit"> One-pieces <span>01</span></label>
+                    </fieldset>
+
+                    <p class="filter-note">Need a closer look? Enquire about any piece and our team will be in touch.</p>
+                </aside>
+
+                <div class="collection-results">
+                    <div class="collection-toolbar">
+                        <div class="collection-categories" role="group" aria-label="Browse collection categories">
+                            <button class="category-button active" type="button" data-category="all" aria-pressed="true">
+                                <span aria-hidden="true">✦</span> All pieces
+                            </button>
+                            <button class="category-button" type="button" data-category="dress" aria-pressed="false">
+                                <span aria-hidden="true">◌</span> Dresses
+                            </button>
+                            <button class="category-button" type="button" data-category="tailoring" aria-pressed="false">
+                                <span aria-hidden="true">◇</span> Tailoring
+                            </button>
+                            <button class="category-button" type="button" data-category="separates" aria-pressed="false">
+                                <span aria-hidden="true">⌁</span> Separates
+                            </button>
+                            <button class="category-button" type="button" data-category="jumpsuit" aria-pressed="false">
+                                <span aria-hidden="true">♧</span> One-pieces
+                            </button>
+                            <button class="category-button saved-filter" type="button" data-category="saved" aria-pressed="false">
+                                <span aria-hidden="true">♡</span> Saved <span class="saved-count" id="savedCount">0</span>
+                            </button>
+                        </div>
+                        <label class="collection-sort">
+                            <span>Sort by</span>
+                            <select id="collectionSort" aria-label="Sort collection">
+                                <option value="featured">Featured</option>
+                                <option value="name-asc">Name A–Z</option>
+                                <option value="name-desc">Name Z–A</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <p class="collection-result-count" id="collectionResultCount" aria-live="polite"></p>
+                    <div class="collection-grid" id="collectionGrid" aria-live="polite"></div>
+                    <template id="collectionCardTemplate">
+                        <article class="collection-card">
+                            <div class="collection-card-image">
+                                <img data-product-image loading="lazy">
+                                <span class="product-tag" data-product-tag></span>
+                                <button class="save-piece" type="button" aria-pressed="false">♡</button>
+                            </div>
+                            <div class="collection-card-details">
+                                <span class="card-category" data-product-category></span>
+                                <h3 data-product-name></h3>
+                                <a class="product-enquire" href="#enquiry">
+                                    Enquire about this piece <span aria-hidden="true">↗</span>
+                                </a>
+                            </div>
+                        </article>
+                    </template>
+                    <p class="collection-empty" id="collectionEmpty" hidden>No pieces match your search. Try another style or clear your filters.</p>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <div class="rack-product-details">
-
-            <span class="product-number">01 — THE COLLECTION</span>
-
-            <h3>Amber Elegance</h3>
-
-            <p>
-                A statement of effortless elegance,
-                designed to bring a distinctive touch
-                to your wardrobe.
-            </p>
-
-            <strong>₹2,499</strong>
-
-        </div>
-
+<!-- BRANCHES -->
+<section class="info-section branches-section" id="branches">
+    <div class="section-heading">
+        <p class="eyebrow">FIND YOUR ÉLAN</p>
+        <h2>Visit our <em>Branches.</em></h2>
+        <p>Meet the collection in person and experience personal service, fitting guidance and thoughtful styling.</p>
     </div>
 
+    <div class="branch-grid">
+        <article class="branch-card">
+            <img class="branch-store-image" src="img/store/st_01.png" alt="ÉLAN Studio Delhi branch">
+            <span>01 — FLAGSHIP</span>
+            <h3>Delhi</h3>
+            <p>22 Heritage Lane, Lodhi Road<br>Mon–Sat, 10:30 AM–8:00 PM</p>
+            <a href="#enquiry">Plan a visit ↗</a>
+        </article>
 
-    <!-- PRODUCT 2 -->
-    <div class="rack-product">
+        <article class="branch-card">
+            <img class="branch-store-image" src="img/store/st_02.png" alt="ÉLAN Studio Mumbai branch">
+            <span>02 — ATELIER</span>
+            <h3>Mumbai</h3>
+            <p>14 Colaba Crescent, Mumbai<br>Mon–Sat, 11:00 AM–8:30 PM</p>
+            <a href="#enquiry">Plan a visit ↗</a>
+        </article>
 
-        <div class="rack-image-area">
+        <article class="branch-card">
+            <img class="branch-store-image" src="img/store/st_03.png" alt="ÉLAN Studio Bengaluru branch">
+            <span>03 — STUDIO</span>
+            <h3>Bengaluru</h3>
+            <p>8 Willow Avenue, Indiranagar<br>Tue–Sun, 11:00 AM–7:30 PM</p>
+            <a href="#enquiry">Plan a visit ↗</a>
+        </article>
+    </div>
+</section>
 
-            <div class="rack-image-viewer product-viewer"
-                 id="productViewer2">
+<!-- SERVICES -->
+<section class="info-section services-section" id="services">
+    <div class="section-heading">
+        <p class="eyebrow">MADE FOR YOU</p>
+        <h2>The ÉLAN <em>Experience.</em></h2>
+        <p>From the first fitting to the finishing detail, our services are designed around your occasion and style.</p>
+    </div>
 
-                <img
-                    src="img/product/product2/hang_2.png"
-                    id="productImage2"
-                    alt="Product 2 — ÉLAN Studio"
-                    draggable="false"
-                >
+    <div class="services-carousel" id="servicesCarousel" role="region" aria-label="ÉLAN Studio services" aria-roledescription="carousel">
+        <div class="service-slide-count" aria-live="polite">
+            <span id="serviceSlideCurrent">01</span>
+            <span aria-hidden="true">/ 04</span>
+        </div>
 
+        <div class="service-slides" id="serviceSlides">
+            <article class="service-slide active" role="group" aria-roledescription="slide" aria-label="1 of 4">
+                <div class="service-slide-image">
+                    <img src="img/services/Personal_Styling.png" alt="Personal styling service">
+                </div>
+                <div class="service-slide-content">
+                    <span class="service-slide-eyebrow">01 — PERSONAL STYLING</span>
+                    <h3>Find a look that feels like you.</h3>
+                    <p>Work one-to-one with our styling team to discover silhouettes, colors and finishing touches that feel natural to your personal style.</p>
+                </div>
+            </article>
+
+            <article class="service-slide" role="group" aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true">
+                <div class="service-slide-image">
+                    <img src="img/services/Private_Appointments.png" alt="Private appointment at ÉLAN Studio">
+                </div>
+                <div class="service-slide-content">
+                    <span class="service-slide-eyebrow">02 — PRIVATE APPOINTMENTS</span>
+                    <h3>A considered moment, just for you.</h3>
+                    <p>Book a private in-store consultation for dedicated time with the collection, thoughtful fitting guidance and space to explore at your own pace.</p>
+                </div>
+            </article>
+
+            <article class="service-slide" role="group" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true">
+                <div class="service-slide-image">
+                    <img src="img/services/Fit_Alterations.png" alt="Fit and alterations service">
+                </div>
+                <div class="service-slide-content">
+                    <span class="service-slide-eyebrow">03 — FIT &amp; ALTERATIONS</span>
+                    <h3>A fit made to move with you.</h3>
+                    <p>Our team can help refine the fit of your chosen piece, so it feels comfortable, moves with ease and is ready for the moments that matter.</p>
+                </div>
+            </article>
+
+            <article class="service-slide" role="group" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true">
+                <div class="service-slide-image">
+                    <img src="img/services/Occasion_Concierge.png" alt="Occasion styling service">
+                </div>
+                <div class="service-slide-content">
+                    <span class="service-slide-eyebrow">04 — OCCASION CONCIERGE</span>
+                    <h3>Bring every detail together.</h3>
+                    <p>For celebrations and special events, we can help coordinate your outfit, accessories and styling details around the occasion and your vision.</p>
+                </div>
+            </article>
+        </div>
+
+        <div class="service-slide-controls">
+            <button type="button" id="servicePrevious" aria-label="Previous service" aria-controls="serviceSlides">←</button>
+            <button type="button" id="serviceNext" aria-label="Next service" aria-controls="serviceSlides">→</button>
+        </div>
+    </div>
+</section>
+
+<!-- ENQUIRY -->
+<section class="enquiry-section" id="enquiry">
+    <div class="enquiry-content">
+        <p class="eyebrow">ÉLAN STUDIO</p>
+        <h2>Contact our team</h2>
+        <p>
+            Fill in the form below and we’ll get back to you shortly.
+        </p>
+    </div>
+
+    <form class="enquiry-form" action="../backend/submit.php" method="post">
+        <div class="enquiry-fields">
+            <div class="enquiry-field">
+                <label class="enquiry-label-hidden" for="enquiryFirstName">First name</label>
+                <input id="enquiryFirstName" name="First name" type="text" placeholder="First name *" autocomplete="given-name" required>
             </div>
 
-            <p class="image-instruction">
-                <span>↔</span> MOVE TO EXPLORE
-            </p>
+            <div class="enquiry-field">
+                <label class="enquiry-label-hidden" for="enquiryLastName">Last name</label>
+                <input id="enquiryLastName" name="Last name" type="text" placeholder="Last name *" autocomplete="family-name" required>
+            </div>
 
+            <div class="enquiry-field">
+                <label class="enquiry-label-hidden" for="enquiryEmail">Email address</label>
+                <input id="enquiryEmail" name="Email" type="email" placeholder="Email address *" autocomplete="email" required>
+            </div>
+
+            <div class="enquiry-field">
+                <label class="enquiry-label-hidden" for="enquiryPhone">Phone number</label>
+                <input id="enquiryPhone" name="Phone number" type="tel" placeholder="Phone number *" autocomplete="tel" required>
+            </div>
+
+            <div class="enquiry-field enquiry-field-full">
+                <label class="enquiry-label-hidden" for="enquiryAddress">Address</label>
+                <textarea id="enquiryAddress" name="Address" rows="2" placeholder="Address *" autocomplete="street-address" required></textarea>
+            </div>
+
+            <div class="enquiry-field enquiry-field-full">
+                <label class="enquiry-label-hidden" for="enquiryRequirement">Your requirement</label>
+                <textarea id="enquiryRequirement" name="Requirement" rows="5" placeholder="Your requirement *" required></textarea>
+            </div>
         </div>
 
-        <div class="rack-product-details">
-
-            <span class="product-number">02 — THE COLLECTION</span>
-
-            <h3>Modern Muse</h3>
-
-            <p>
-                Contemporary design meets timeless
-                sophistication in a piece made
-                for everyday expression.
-            </p>
-
-            <strong>₹2,899</strong>
-
-        </div>
-
-    </div>
-
+        <button type="submit" class="hero-btn enquiry-submit">
+            Send message <span>↗</span>
+        </button>
+    </form>
 </section>
 
 <!-- ABOUT US / BRAND STORY -->
@@ -239,9 +415,11 @@
                 <span>01 / OUR BEGINNING</span>
                 <h2>Every story begins with a vision.</h2>
                 <p>
-                    ÉLAN was born from a love for fashion,
-                    individuality and timeless expression.
-                    Every design begins with an idea worth sharing.
+                    ÉLAN began with a simple belief: what you wear
+                    should feel like an expression of who you are.
+                    We bring that belief to life through considered
+                    pieces that feel distinctive, easy to wear and
+                    meaningful beyond a passing trend.
                 </p>
             </div>
 
@@ -249,9 +427,11 @@
                 <span>02 / OUR INSPIRATION</span>
                 <h2>Inspired by individuality.</h2>
                 <p>
-                    We believe personal style is a beautiful
-                    way to express who you are. Our inspiration
-                    comes from the uniqueness of every individual.
+                    No two people express themselves in quite the same
+                    way. That individuality guides our ideas, from the
+                    moods and moments that shape a look to the way it
+                    feels when someone makes it their own. Personal
+                    style is always our starting point.
                 </p>
             </div>
 
@@ -259,9 +439,11 @@
                 <span>03 / OUR DESIGN</span>
                 <h2>Designed to make a statement.</h2>
                 <p>
-                    We bring ideas to life through thoughtful
-                    silhouettes, expressive details and
-                    contemporary design.
+                    We shape each piece around a clear point of view:
+                    a considered silhouette, a confident proportion
+                    or a detail that catches the eye. The result is
+                    contemporary design with presence, made to feel
+                    natural to wear and easy to make your own.
                 </p>
             </div>
 
@@ -269,9 +451,11 @@
                 <span>04 / THE DETAILS</span>
                 <h2>Beauty lives in the details.</h2>
                 <p>
-                    We believe the smallest details can make
-                    the biggest difference. Every element
-                    contributes to the complete look.
+                    A neckline, a finish or the way a fabric moves can
+                    change the feeling of an entire look. We pay
+                    attention to these small decisions so every
+                    element feels intentional, works in harmony and
+                    adds something meaningful to the finished piece.
                 </p>
             </div>
 
@@ -279,9 +463,11 @@
                 <span>05 / OUR CRAFT</span>
                 <h2>Created with care.</h2>
                 <p>
-                    We value thoughtful choices, beautiful
-                    finishes and the effort behind creating
-                    something special.
+                    Care is part of every choice, from refining an
+                    initial idea to considering the finish and feel
+                    of the final design. We value pieces that feel
+                    considered from every angle, with thoughtful
+                    details that make getting dressed feel special.
                 </p>
             </div>
 
@@ -289,9 +475,12 @@
                 <span>06 / OUR PHILOSOPHY</span>
                 <h2>Elegance beyond the ordinary.</h2>
                 <p>
-                    Fashion should feel personal, confident
-                    and effortless. That belief shapes
-                    everything we create.
+                    To us, elegance is not about dressing by rules.
+                    It is the confidence that comes from feeling
+                    comfortable, expressive and entirely yourself.
+                    That belief shapes our approach to style: modern
+                    pieces with a sense of ease that lasts beyond
+                    one occasion.
                 </p>
             </div>
 
@@ -318,9 +507,6 @@
                     their own style.
                 </p>
 
-                <a href="#collections" class="hero-btn">
-                Explore Collections <span>↗</span>
-                </a>
             </div>
 
         </div>
@@ -348,7 +534,10 @@
             <div class="footer-links">
                 <a href="index.html">HOME</a>
                 <a href="#collections">COLLECTIONS</a>
+                <a href="#branches">BRANCHES</a>
+                <a href="#services">SERVICES</a>
                 <a href="#about">ABOUT US</a>
+                <a href="#enquiry">ENQUIRY</a>
             </div>
 
             <span class="footer-copyright">

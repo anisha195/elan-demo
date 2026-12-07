@@ -85,115 +85,269 @@ $(document).ready(function () {
     });
 
     // =========================
-    // PRODUCT FRAME ROTATION
+    // COLLECTION FILTERS
     // =========================
 
-    const productSequences = [
+    const collectionProducts = [
         {
-            viewer: "#productViewer1",
-            image: "#productImage1",
-            frames: [
-                "img/product/product%201/hang_01.png",
-                "img/product/product%201/hg_11.png",
-                "img/product/product%201/hg_12.png",
-                "img/product/product%201/hg_13.png",
-                "img/product/product%201/hg_14.png",
-                "img/product/product%201/hg_15.png"
-            ]
+            name: "Amber Wrap Jumpsuit",
+            category: "jumpsuit",
+            tag: "THE STATEMENT EDIT",
+            image: "img/product/pr_1.png",
+            alt: "Amber wrap jumpsuit with a belted waist",
+            order: 10
         },
-
         {
-            viewer: "#productViewer2",
-            image: "#productImage2",
-            frames: [
-                "img/product/product2/hang_2.png",
-                "img/product/product2/hang_21.png",
-                "img/product/product2/hang_22.png",
-                "img/product/product2/hg_23.png",
-                "img/product/product2/hg_24.png"
-            ]
+            name: "Emerald Wrap Dress",
+            category: "dress",
+            tag: "OCCASIONWEAR",
+            image: "img/product/pr_2.png",
+            alt: "Emerald green wrap dress",
+            order: 9
+        },
+        {
+            name: "Cityline Trench Set",
+            category: "tailoring",
+            tag: "THE CITY EDIT",
+            image: "img/product/pr_3.png",
+            alt: "Sand trench coat and matching trousers",
+            order: 8
+        },
+        {
+            name: "After Hours Suit",
+            category: "tailoring",
+            tag: "TIMELESS TAILORING",
+            image: "img/product/pr_4.png",
+            alt: "Navy tailored suit with a white shirt",
+            order: 7
+        },
+        {
+            name: "Blush Satin Pairing",
+            category: "separates",
+            tag: "SOFT STRUCTURE",
+            image: "img/product/pr_5.png",
+            alt: "Blush satin shirt with ivory wide-leg trousers",
+            order: 6
+        },
+        {
+            name: "Noir Pleated Dress",
+            category: "dress",
+            tag: "AFTER-DARK FAVOURITE",
+            image: "img/product/pr_6.png",
+            alt: "Black high-neck pleated midi dress",
+            order: 5
+        },
+        {
+            name: "The Weekend Denim Dress",
+            category: "dress",
+            tag: "EVERYDAY EASE",
+            image: "img/product/pr_7.png",
+            alt: "Blue belted denim shirt dress",
+            order: 4
+        },
+        {
+            name: "Rosewater Co-ord",
+            category: "separates",
+            tag: "THE SOFT EDIT",
+            image: "img/product/pr_8.png",
+            alt: "Rose blouse with white wide-leg trousers",
+            order: 3
+        },
+        {
+            name: "Off-Duty Denim Edit",
+            category: "separates",
+            tag: "OFF-DUTY",
+            image: "img/product/pr_9.png",
+            alt: "Blue striped shirt with relaxed denim jeans",
+            order: 2
+        },
+        {
+            name: "Lavender Bloom Maxi",
+            category: "dress",
+            tag: "OCCASIONWEAR",
+            image: "img/product/pr_10.png",
+            alt: "Lavender floral maxi dress with a cream cardigan",
+            order: 1
         }
     ];
 
-    // Set up rotation separately for each product
-    productSequences.forEach(function (product) {
+    const collectionCategoryLabels = {
+        dress: "DRESSES",
+        tailoring: "TAILORING",
+        separates: "SEPARATES",
+        jumpsuit: "ONE-PIECE"
+    };
 
-        const $viewer = $(product.viewer);
-        const $image = $(product.image);
+    function renderCollectionProducts(products, container) {
+        const cardTemplate = document.getElementById("collectionCardTemplate");
 
-        let currentFrame = 0;
-        let lastX = 0;
-        let isTouching = false;
+        products.forEach(function (product) {
+            const card = cardTemplate.content.firstElementChild.cloneNode(true);
+            const image = card.querySelector("[data-product-image]");
+            const saveButton = card.querySelector(".save-piece");
+            const enquireLink = card.querySelector(".product-enquire");
 
-        const sensitivity = 30;
-        const totalFrames = product.frames.length;
+            card.dataset.name = product.name;
+            card.dataset.category = product.category;
+            card.dataset.order = product.order;
+            image.src = product.image;
+            image.alt = product.alt;
+            card.querySelector("[data-product-tag]").textContent = product.tag;
+            card.querySelector("[data-product-category]").textContent =
+                collectionCategoryLabels[product.category];
+            card.querySelector("[data-product-name]").textContent = product.name;
+            saveButton.setAttribute("aria-label", "Save " + product.name);
+            enquireLink.dataset.product = product.name;
+            container.append(card);
+        });
+    }
 
-        // Preload product frames
-        product.frames.forEach(function (src) {
-            const img = new Image();
-            img.src = src;
+    const $collectionGrid = $("#collectionGrid");
+    renderCollectionProducts(collectionProducts, $collectionGrid);
+    const $collectionCards = $collectionGrid.find(".collection-card");
+    const $categoryButtons = $(".category-button");
+    const $styleFilters = $(".style-filter input");
+    const $collectionSearch = $("#collectionSearch");
+    const $collectionSort = $("#collectionSort");
+    const savedPieces = new Set();
+    let activeCategory = "all";
+
+    function updateCollection() {
+        const searchTerm = $collectionSearch.val().trim().toLowerCase();
+        const selectedStyles = $styleFilters
+            .filter(":checked")
+            .map(function () {
+                return this.value;
+            })
+            .get();
+        const sortMode = $collectionSort.val();
+        const cards = $collectionCards.get();
+
+        cards.sort(function (first, second) {
+            if (sortMode === "name-asc") {
+                return first.dataset.name.localeCompare(second.dataset.name);
+            }
+
+            if (sortMode === "name-desc") {
+                return second.dataset.name.localeCompare(first.dataset.name);
+            }
+
+            return Number(second.dataset.order) - Number(first.dataset.order);
         });
 
-        // Change product image
-        function updateProductFrame(index) {
+        cards.forEach(function (card) {
+            const name = card.dataset.name.toLowerCase();
+            const category = card.dataset.category;
+            const matchesCategory = activeCategory === "all" ||
+                (activeCategory === "saved" ? savedPieces.has(card.dataset.name) : category === activeCategory);
+            const matchesStyle = selectedStyles.length === 0 || selectedStyles.includes(category);
+            const matchesSearch = name.includes(searchTerm);
 
-            currentFrame =
-                (index + totalFrames) % totalFrames;
+            card.hidden = !(matchesCategory && matchesStyle && matchesSearch);
+            $collectionGrid.append(card);
+        });
 
-            $image.attr("src", product.frames[currentFrame]);
+        const visibleCount = cards.filter(function (card) {
+            return !card.hidden;
+        }).length;
+
+        $("#collectionResultCount").text(
+            visibleCount + (visibleCount === 1 ? " piece" : " pieces") + " in the collection"
+        );
+        $("#collectionEmpty").prop("hidden", visibleCount > 0);
+    }
+
+    $categoryButtons.on("click", function () {
+        activeCategory = this.dataset.category;
+
+        $categoryButtons
+            .removeClass("active")
+            .attr("aria-pressed", "false");
+
+        $(this)
+            .addClass("active")
+            .attr("aria-pressed", "true");
+
+        updateCollection();
+    });
+
+    $styleFilters.on("change", updateCollection);
+    $collectionSearch.on("input", updateCollection);
+    $collectionSort.on("change", updateCollection);
+
+    $collectionGrid.on("click", ".save-piece", function () {
+        const card = this.closest(".collection-card");
+        const name = card.dataset.name;
+        const isSaved = !savedPieces.has(name);
+
+        if (isSaved) {
+            savedPieces.add(name);
+        } else {
+            savedPieces.delete(name);
         }
 
-        // Rotate using horizontal movement
-        function rotateProduct(currentX) {
+        this.setAttribute("aria-pressed", String(isSaved));
+        this.setAttribute(
+            "aria-label",
+            isSaved ? "Remove " + name + " from saved pieces" : "Save " + name
+        );
+        this.textContent = isSaved ? "♥" : "♡";
+        $("#savedCount").text(savedPieces.size);
+        updateCollection();
+    });
 
-            const difference = currentX - lastX;
+    $collectionGrid.on("click", ".product-enquire", function () {
+        $("#enquiryRequirement").val(
+            "I’m interested in the " + this.dataset.product + ". Please share more details, availability and sizing."
+        );
+    });
 
-            if (Math.abs(difference) >= sensitivity) {
+    $("#resetCollectionFilters").on("click", function () {
+        activeCategory = "all";
+        $collectionSearch.val("");
+        $collectionSort.val("featured");
+        $styleFilters.prop("checked", false);
+        $categoryButtons
+            .removeClass("active")
+            .attr("aria-pressed", "false");
+        $categoryButtons.filter('[data-category="all"]')
+            .addClass("active")
+            .attr("aria-pressed", "true");
+        updateCollection();
+    });
 
-                const direction = difference > 0 ? 1 : -1;
+    updateCollection();
 
-                updateProductFrame(currentFrame + direction);
+    // =================================
+    // SERVICES — CLICK-THROUGH CAROUSEL
+    // =================================
 
-                lastX = currentX;
-            }
-        }
+    const $serviceSlides = $(".service-slide");
+    const $serviceSlideCurrent = $("#serviceSlideCurrent");
+    let currentServiceSlide = 0;
 
-        // Desktop cursor interaction
-        $viewer.on("pointerenter", function (event) {
+    function showServiceSlide(index) {
+        currentServiceSlide =
+            (index + $serviceSlides.length) % $serviceSlides.length;
 
-            const pointer = event.originalEvent;
+        $serviceSlides
+            .removeClass("active")
+            .attr("aria-hidden", "true")
+            .eq(currentServiceSlide)
+            .addClass("active")
+            .attr("aria-hidden", "false");
 
-            if (pointer.pointerType === "mouse") {
-                lastX = pointer.clientX;
-            }
-        });
+        $serviceSlideCurrent.text(
+            String(currentServiceSlide + 1).padStart(2, "0")
+        );
+    }
 
-        $viewer.on("pointermove", function (event) {
+    $("#servicePrevious").on("click", function () {
+        showServiceSlide(currentServiceSlide - 1);
+    });
 
-            const pointer = event.originalEvent;
-
-            if (pointer.pointerType === "mouse") {
-                rotateProduct(pointer.clientX);
-            }
-
-            if (pointer.pointerType === "touch" && isTouching) {
-                rotateProduct(pointer.clientX);
-            }
-        });
-
-        // Mobile touch interaction
-        $viewer.on("pointerdown", function (event) {
-
-            if (event.originalEvent.pointerType === "touch") {
-                isTouching = true;
-                lastX = event.originalEvent.clientX;
-            }
-        });
-
-        $viewer.on("pointerup pointercancel", function () {
-            isTouching = false;
-        });
-
+    $("#serviceNext").on("click", function () {
+        showServiceSlide(currentServiceSlide + 1);
     });
 
     // =================================
