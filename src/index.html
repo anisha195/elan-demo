@@ -339,54 +339,43 @@
     </div>
 </section>
 
-<!-- ENQUIRY -->
-<section class="enquiry-section" id="enquiry">
-    <div class="enquiry-content">
-        <p class="eyebrow">ÉLAN STUDIO</p>
-        <h2>Contact our team</h2>
-        <p>
-            Fill in the form below and we’ll get back to you shortly.
-        </p>
-    </div>
-
-    <form class="enquiry-form" action="../backend/submit.php" method="post">
-        <div class="enquiry-fields">
-            <div class="enquiry-field">
-                <label class="enquiry-label-hidden" for="enquiryFirstName">First name</label>
-                <input id="enquiryFirstName" name="First name" type="text" placeholder="First name *" autocomplete="given-name" required>
-            </div>
-
-            <div class="enquiry-field">
-                <label class="enquiry-label-hidden" for="enquiryLastName">Last name</label>
-                <input id="enquiryLastName" name="Last name" type="text" placeholder="Last name *" autocomplete="family-name" required>
-            </div>
-
-            <div class="enquiry-field">
-                <label class="enquiry-label-hidden" for="enquiryEmail">Email address</label>
-                <input id="enquiryEmail" name="Email" type="email" placeholder="Email address *" autocomplete="email" required>
-            </div>
-
-            <div class="enquiry-field">
-                <label class="enquiry-label-hidden" for="enquiryPhone">Phone number</label>
-                <input id="enquiryPhone" name="Phone number" type="tel" placeholder="Phone number *" autocomplete="tel" required>
-            </div>
-
-            <div class="enquiry-field enquiry-field-full">
-                <label class="enquiry-label-hidden" for="enquiryAddress">Address</label>
-                <textarea id="enquiryAddress" name="Address" rows="2" placeholder="Address *" autocomplete="street-address" required></textarea>
-            </div>
-
-            <div class="enquiry-field enquiry-field-full">
-                <label class="enquiry-label-hidden" for="enquiryRequirement">Your requirement</label>
-                <textarea id="enquiryRequirement" name="Requirement" rows="5" placeholder="Your requirement *" required></textarea>
-            </div>
+<form class="enquiry-form" action="submit.php" method="post">
+    <div class="enquiry-fields">
+        <div class="enquiry-field">
+            <label class="enquiry-label-hidden" for="enquiryFirstName">First name</label>
+            <input id="enquiryFirstName" name="first_name" type="text" placeholder="First name *" autocomplete="given-name" required>
         </div>
 
-        <button type="submit" class="hero-btn enquiry-submit">
-            Send message <span>↗</span>
-        </button>
-    </form>
-</section>
+        <div class="enquiry-field">
+            <label class="enquiry-label-hidden" for="enquiryLastName">Last name</label>
+            <input id="enquiryLastName" name="last_name" type="text" placeholder="Last name *" autocomplete="family-name" required>
+        </div>
+
+        <div class="enquiry-field">
+            <label class="enquiry-label-hidden" for="enquiryEmail">Email address</label>
+            <input id="enquiryEmail" name="email" type="email" placeholder="Email address *" autocomplete="email" required>
+        </div>
+
+        <div class="enquiry-field">
+            <label class="enquiry-label-hidden" for="enquiryPhone">Phone number</label>
+            <input id="enquiryPhone" name="phone" type="tel" placeholder="Phone number *" autocomplete="tel" required>
+        </div>
+
+        <div class="enquiry-field enquiry-field-full">
+            <label class="enquiry-label-hidden" for="enquiryAddress">Address</label>
+            <textarea id="enquiryAddress" name="address" rows="2" placeholder="Address *" autocomplete="street-address" required></textarea>
+        </div>
+
+        <div class="enquiry-field enquiry-field-full">
+            <label class="enquiry-label-hidden" for="enquiryRequirement">Your requirement</label>
+            <textarea id="enquiryRequirement" name="requirement" rows="5" placeholder="Your requirement *" required></textarea>
+        </div>
+    </div>
+
+    <button type="submit" class="hero-btn enquiry-submit">
+        Send message <span>↗</span>
+    </button>
+</form>
 
 <!-- ABOUT US / BRAND STORY -->
 <section class="brand-story" id="about">
